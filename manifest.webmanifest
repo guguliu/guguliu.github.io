@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "3D 对对碰 · 物理倒牌三消",
+  "short_name": "3D 对对碰",
+  "description": "牌堆随机散落在桌面，三张相同即可消除，候选区堆满则失败",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2f6d53",
+  "theme_color": "#2f6d53",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
