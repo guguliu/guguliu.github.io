@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-HzGQHATE.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DH_Wt8Nf.css">
+    <script type="module" crossorigin src="/assets/index-D6VbkRvB.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CP15FaJo.css">
   </head>
   <body>
     <div id="app">
@@ -28,6 +28,7 @@
         <button id="btn-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
         <div class="hud-center">
           <span id="hud-level" class="pill">3D 对对碰</span>
+          <span id="hud-score" class="pill score hidden">⭐ <b id="score-count">0</b></span>
           <span class="pill">⏱ <b id="hud-timer">00:00</b></span>
         </div>
         <span class="pill coins" title="金币"><i class="coin"></i><b id="coin-count">0</b></span>
@@ -83,52 +84,84 @@
 
       <div id="toast"></div>
 
-      <!-- 主菜单 -->
-      <div id="menu" class="overlay">
-        <div class="panel">
-          <h1 class="title">3D 对对碰</h1>
-          <p class="subtitle">牌堆随机散落在桌面，有些会盖住牌面<br />三张相同即可消除 · 候选区堆满则失败</p>
-          <div class="diff-grid">
-            <button class="diff-card" data-diff="easy">
-              <span class="emoji">🌱</span>
-              <span class="body">
-                <span class="name">简单</span>
-                <span class="meta" data-meta="easy"></span>
-                <span class="meta best" data-best="easy"></span>
-              </span>
-            </button>
-            <button class="diff-card" data-diff="medium">
-              <span class="emoji">🔥</span>
-              <span class="body">
-                <span class="name">中等</span>
-                <span class="meta" data-meta="medium"></span>
-                <span class="meta best" data-best="medium"></span>
-              </span>
-            </button>
-            <button class="diff-card" data-diff="hard">
-              <span class="emoji">💀</span>
-              <span class="body">
-                <span class="name">困难</span>
-                <span class="meta" data-meta="hard"></span>
-                <span class="meta best" data-best="hard"></span>
-              </span>
-            </button>
-            <button class="diff-card" data-diff="custom">
-              <span class="emoji">🛠️</span>
-              <span class="body">
-                <span class="name">自定义</span>
-                <span class="meta" data-meta="custom"></span>
-                <span class="meta best" data-best="custom"></span>
-              </span>
-            </button>
+      <!-- 主菜单：独立游戏选择主页 + 二级模式菜单 -->
+      <div id="menu" class="overlay home">
+        <div class="home-bg" aria-hidden="true">
+          <span class="bg-orb orb-1"></span>
+          <span class="bg-orb orb-2"></span>
+          <span class="bg-orb orb-3"></span>
+          <span class="bg-tile t1">🀄</span>
+          <span class="bg-tile t2">🐼</span>
+          <span class="bg-tile t3">發</span>
+          <span class="bg-tile t4">🌸</span>
+          <span class="bg-tile t5">🀙</span>
+          <span class="bg-tile t6">⭐</span>
+          <span class="bg-tile t7">六萬</span>
+          <span class="bg-tile t8">🐸</span>
+          <span class="bg-tile t9">🍀</span>
+          <span class="bg-tile t10">🐰</span>
+        </div>
+
+        <div class="home-panel">
+          <button id="btn-open-settings" class="btn home-settings">⚙ 设置</button>
+
+          <!-- 一级：简洁主页 -->
+          <div id="home-screen" class="home-screen">
+            <header class="home-hero">
+              <div class="hero-tile">🀄</div>
+              <h1 class="title">3D 对对碰</h1>
+              <p class="home-sub">选择玩法，开始一局</p>
+            </header>
+
+            <div class="home-modes">
+              <button class="home-mode" data-mode="match">
+                <span class="hm-icon">🀄</span>
+                <span class="hm-body"><b>三消模式</b><em>三张相同消除 · 候选区放满失败</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
+              <button class="home-mode" data-mode="classic">
+                <span class="hm-icon">🀙</span>
+                <span class="hm-body"><b>经典模式</b><em>分层牌阵 · 候选区两张相同消除</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
+              <button class="home-mode" data-mode="memory">
+                <span class="hm-icon">🎴</span>
+                <span class="hm-body"><b>翻牌玩法</b><em>默认盖牌 · 翻开两张相同消除</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
+              <button class="home-mode" data-mode="endless">
+                <span class="hm-icon">♾️</span>
+                <span class="hm-body"><b>无尽模式</b><em>10 分钟限时 · 挑战最高分</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
+              <button class="home-mode wide" data-mode="custom">
+                <span class="hm-icon">🛠️</span>
+                <span class="hm-body"><b>自定义</b><em>自己设定规则</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
+            </div>
+
+            <footer class="home-foot">
+              <button id="btn-sound" class="btn">🔊 音效：开</button>
+              <button id="btn-install" class="btn hidden">📲 安装应用</button>
+            </footer>
+            <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
+            <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
           </div>
-          <div class="row">
-            <button id="btn-open-settings" class="btn">🎨 图案设置</button>
-            <button id="btn-sound" class="btn">🔊 音效：开</button>
-            <button id="btn-install" class="btn hidden">📲 安装应用</button>
+
+          <!-- 二级：模式设置 / 难度选择 -->
+          <div id="setup-screen" class="setup-screen hidden">
+            <button id="btn-setup-back" class="btn setup-back">← 返回主页</button>
+            <header class="setup-head">
+              <span id="setup-emoji" class="setup-emoji">🀄</span>
+              <div class="setup-head-text">
+                <h2 id="setup-title" class="setup-title">三消模式</h2>
+                <p id="setup-desc" class="setup-desc"></p>
+              </div>
+            </header>
+            <div id="setup-extra" class="setup-extra hidden"></div>
+            <div id="setup-options" class="setup-options"></div>
           </div>
-          <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
-          <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
         </div>
       </div>
 
@@ -139,7 +172,7 @@
           <div class="col">
             <button id="btn-resume" class="btn primary">▶ 继续</button>
             <button id="btn-fullscreen" class="btn hidden">⤢ 全屏</button>
-            <button id="btn-pause-settings" class="btn">🎨 图案设置</button>
+            <button id="btn-pause-settings" class="btn">⚙ 设置</button>
             <button id="btn-restart" class="btn">🔄 重新开始</button>
             <button id="btn-quit" class="btn danger">返回主菜单</button>
           </div>
@@ -196,11 +229,12 @@
         </div>
       </div>
 
-      <!-- 图案设置 -->
+      <!-- 设置：牌面图案 + 牌背图案 -->
       <div id="modal-settings" class="overlay hidden">
         <div class="panel wide">
-          <h2 class="title small">图案设置</h2>
-          <p class="subtitle">点击图案可启用 / 禁用，自定义内容会保存在本地浏览器</p>
+          <h2 class="title small">⚙ 设置</h2>
+          <p class="subtitle">设置牌面图案与牌背图案，自定义内容会保存在本地浏览器</p>
+          <h3 class="section-title">牌面图案<span class="section-note">点击启用 / 禁用，下一局生效</span></h3>
           <div id="pool-info" class="hint"></div>
           <div id="chip-grid" class="chip-grid"></div>
 
