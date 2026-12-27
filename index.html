@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-Cs_heUsk.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BXtyCs97.css">
+    <script type="module" crossorigin src="/assets/index-HzGQHATE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DH_Wt8Nf.css">
   </head>
   <body>
     <div id="app">
@@ -70,7 +70,7 @@
             <span class="badge"></span><span class="icon">🔀</span><span class="name">洗牌</span>
             <span class="cost"><i class="coin"></i>30</span>
           </button>
-          <button class="tool" data-tool="flip" title="把所有背面朝上的牌翻成正面">
+          <button class="tool" data-tool="flip" title="随机翻开 5 张背面朝上的牌">
             <span class="badge"></span><span class="icon">🔄</span><span class="name">翻牌</span>
             <span class="cost"><i class="coin"></i>25</span>
           </button>
@@ -113,6 +113,14 @@
                 <span class="meta best" data-best="hard"></span>
               </span>
             </button>
+            <button class="diff-card" data-diff="custom">
+              <span class="emoji">🛠️</span>
+              <span class="body">
+                <span class="name">自定义</span>
+                <span class="meta" data-meta="custom"></span>
+                <span class="meta best" data-best="custom"></span>
+              </span>
+            </button>
           </div>
           <div class="row">
             <button id="btn-open-settings" class="btn">🎨 图案设置</button>
@@ -148,6 +156,42 @@
             <button id="btn-revive" class="btn primary">💀 复活</button>
             <button id="btn-again" class="btn primary">🔁 再来一局</button>
             <button id="btn-menu" class="btn">返回主菜单</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 自定义模式 -->
+      <div id="modal-custom" class="overlay hidden">
+        <div class="panel wide">
+          <h2 class="title small">🛠 自定义模式</h2>
+          <p class="subtitle">自己定规则，设置会保存在本地浏览器</p>
+          <div class="custom-grid">
+            <label class="field">
+              <span class="field-label">牌面种类</span>
+              <input id="custom-kinds" type="number" min="3" max="40" step="1" inputmode="numeric" />
+            </label>
+            <label class="field">
+              <span class="field-label">总张数</span>
+              <input id="custom-total" type="number" min="9" max="360" step="3" inputmode="numeric" />
+            </label>
+            <label class="field">
+              <span class="field-label">初始金币</span>
+              <input id="custom-coins" type="number" min="0" max="999" step="1" inputmode="numeric" />
+            </label>
+            <label class="field">
+              <span class="field-label">盖牌率 <b id="custom-hidden-val">30%</b></span>
+              <input id="custom-hidden" type="range" min="0" max="100" step="1" />
+            </label>
+          </div>
+          <div id="custom-note" class="hint"></div>
+
+          <h3 class="section-title">道具设置<span class="section-note">可改价格，取消勾选即禁用该道具</span></h3>
+          <div id="custom-tools" class="custom-tools"></div>
+
+          <div class="row">
+            <button id="btn-custom-default" class="btn">恢复默认</button>
+            <button id="btn-custom-cancel" class="btn">取消</button>
+            <button id="btn-custom-start" class="btn primary">▶ 开始游戏</button>
           </div>
         </div>
       </div>
