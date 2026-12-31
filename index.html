@@ -17,12 +17,21 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-x79eBVTs.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-l1Gni5On.css">
+    <script type="module" crossorigin src="/assets/index-DPPK4vI6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cg_tVhD7.css">
   </head>
   <body>
     <div id="app">
       <canvas id="scene"></canvas>
+
+      <!-- 牌桌装饰层：木纹高光带 / 夜场霓虹反光 / 樱色柔光 / 海面波纹 / 流金扫光（纯背景氛围，不参与交互，也不会挡牌） -->
+      <div id="table-fx" aria-hidden="true">
+        <span class="tf-wood"></span>
+        <span class="tf-night"></span>
+        <span class="tf-sakura"></span>
+        <span class="tf-ocean"></span>
+        <span class="tf-gold"></span>
+      </div>
 
       <header id="hud">
         <button id="btn-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
@@ -33,6 +42,13 @@
         </div>
         <span class="pill coins" title="金币"><i class="coin"></i><b id="coin-count">0</b></span>
       </header>
+
+      <!-- 连击窗口：3 秒内继续消除即可续连击，HUD 下方一条随时间回退的细条 -->
+      <div id="combo-meter" aria-hidden="true">
+        <span class="cm-fire">🔥</span>
+        <span class="cm-num">连击 ×<b id="combo-meter-n">1</b></span>
+        <span class="cm-track"><i id="combo-meter-fill"></i></span>
+      </div>
 
       <!-- 中间弹性区域：定义了安全落牌区，上下 UI 都不会遮挡牌 -->
       <div id="board-area"></div>
@@ -182,6 +198,72 @@
           <span class="bg-orb orb-1"></span>
           <span class="bg-orb orb-2"></span>
           <span class="bg-orb orb-3"></span>
+
+          <!-- 木纹主题专属背景：暖光斜射 + 光斑 + 浮尘（只在 theme-wood 显示） -->
+          <div class="bg-wood">
+            <span class="wood-ray ray-a"></span>
+            <span class="wood-ray ray-b"></span>
+            <span class="wood-bokeh bokeh-a"></span>
+            <span class="wood-bokeh bokeh-b"></span>
+            <span class="wood-mote mote-a"></span>
+            <span class="wood-mote mote-b"></span>
+          </div>
+
+          <!-- 深色夜场主题专属背景：星云 + 星空 + 月亮 + 流星（只在 theme-night 显示） -->
+          <div class="bg-night">
+            <span class="night-nebula neb-a"></span>
+            <span class="night-nebula neb-b"></span>
+            <span class="night-stars stars-far"></span>
+            <span class="night-stars stars-mid"></span>
+            <span class="night-stars stars-near"></span>
+            <span class="night-moon"></span>
+            <span class="night-meteor meteor-a"></span>
+            <span class="night-meteor meteor-b"></span>
+          </div>
+
+          <!-- 樱吹雪主题专属背景：飘落的樱花花瓣 + 柔粉光晕（只在 theme-sakura 显示） -->
+          <div class="bg-sakura">
+            <span class="sakura-glow"></span>
+            <span class="sakura-petal p1"></span>
+            <span class="sakura-petal p2"></span>
+            <span class="sakura-petal p3"></span>
+            <span class="sakura-petal p4"></span>
+            <span class="sakura-petal p5"></span>
+            <span class="sakura-petal p6"></span>
+            <span class="sakura-petal p7"></span>
+            <span class="sakura-petal p8"></span>
+            <span class="sakura-petal p9"></span>
+            <span class="sakura-petal p10"></span>
+            <span class="sakura-petal p11"></span>
+            <span class="sakura-petal p12"></span>
+          </div>
+
+          <!-- 碧海主题专属背景：三层波光 + 上浮的气泡（只在 theme-ocean 显示） -->
+          <div class="bg-ocean">
+            <span class="ocean-shine"></span>
+            <span class="ocean-wave w1"></span>
+            <span class="ocean-wave w2"></span>
+            <span class="ocean-wave w3"></span>
+            <span class="ocean-bubble b1"></span>
+            <span class="ocean-bubble b2"></span>
+            <span class="ocean-bubble b3"></span>
+            <span class="ocean-bubble b4"></span>
+            <span class="ocean-bubble b5"></span>
+            <span class="ocean-bubble b6"></span>
+            <span class="ocean-bubble b7"></span>
+            <span class="ocean-bubble b8"></span>
+          </div>
+
+          <!-- 流金主题专属背景：金色光束 + 上浮的金粉（只在 theme-gold 显示） -->
+          <div class="bg-gold">
+            <span class="gold-ray ray-a"></span>
+            <span class="gold-ray ray-b"></span>
+            <span class="gold-mote m1"></span>
+            <span class="gold-mote m2"></span>
+            <span class="gold-mote m3"></span>
+          </div>
+
+          <!-- 绿呢主题：四周漂浮的半透明牌面（木纹 / 夜场 / 樱吹雪 / 碧海 / 流金不显示） -->
           <span class="bg-tile t1">🀄</span>
           <span class="bg-tile t2">🐼</span>
           <span class="bg-tile t3">發</span>
@@ -242,7 +324,7 @@
             </footer>
             <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
             <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
-            <p class="home-version"><span class="app-version">v2.1</span></p>
+            <p class="home-version"><span class="app-version">v2.6</span></p>
           </div>
 
           <!-- 二级：模式设置 / 难度选择 -->
@@ -432,6 +514,17 @@
           <div class="settings-pane hidden" data-pane="more">
             <div class="pref-row">
               <div class="pref-label">
+                <b>画质</b>
+                <small id="quality-note">自动：按设备性能选择精细 / 流畅</small>
+              </div>
+              <div class="seg" id="pref-quality" role="group" aria-label="画质">
+                <button type="button" class="seg-btn on" data-quality="auto">自动</button>
+                <button type="button" class="seg-btn" data-quality="high">精细</button>
+                <button type="button" class="seg-btn" data-quality="low">流畅</button>
+              </div>
+            </div>
+            <div class="pref-row">
+              <div class="pref-label">
                 <b>震动反馈</b>
                 <small id="vibrate-note">选牌、消除、失误、拾取时轻微震动（仅支持震动的移动设备生效）</small>
               </div>
@@ -442,7 +535,7 @@
                 <b>版本</b>
                 <small>3D 对对碰</small>
               </div>
-              <span class="pref-value app-version">v2.1</span>
+              <span class="pref-value app-version">v2.6</span>
             </div>
           </div>
 
