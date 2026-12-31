@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-BA4pRqmQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-MDaW9Oqh.css">
+    <script type="module" crossorigin src="/assets/index-BA63uMf2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ObWH6nam.css">
   </head>
   <body>
     <div id="app">
@@ -51,6 +51,12 @@
             <button id="btn-cancel-tool" class="btn small">取消</button>
           </div>
         </div>
+
+          <!-- 闯关模式道具栏：提示 / 撤销（花金币，金币跨局累积） -->
+          <div id="level-bar" class="level-bar hidden">
+            <button id="btn-level-hint" class="btn small" type="button" title="高亮一对可消除/可连的牌">💡 提示 <span class="level-cost"><i class="coin"></i>15</span></button>
+            <button id="btn-level-undo" class="btn small" type="button" title="撤销最后一步（收牌 / 消除）">↩ 撤销 <span class="level-cost"><i class="coin"></i>10</span></button>
+          </div>
 
         <!-- 3D 连连看底部只留提示按钮 -->
         <div id="lian-bar" class="lian-bar">
@@ -233,7 +239,7 @@
             </footer>
             <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
             <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
-            <p class="home-version"><span class="app-version">v1.2</span></p>
+            <p class="home-version"><span class="app-version">v1.4</span></p>
           </div>
 
           <!-- 二级：模式设置 / 难度选择 -->
@@ -288,6 +294,7 @@
           <div class="col">
             <button id="btn-g2048-undo" class="btn primary hidden">↩ 撤销上一步</button>
             <button id="btn-revive" class="btn primary">💀 复活</button>
+            <button id="btn-next-level" class="btn primary hidden">▶ 下一关</button>
             <button id="btn-again" class="btn primary">🔁 再来一局</button>
             <button id="btn-menu" class="btn">返回主菜单</button>
           </div>
@@ -432,7 +439,7 @@
                 <b>版本</b>
                 <small>3D 对对碰</small>
               </div>
-              <span class="pref-value app-version">v1.2</span>
+              <span class="pref-value app-version">v1.4</span>
             </div>
           </div>
 
@@ -486,6 +493,21 @@
             <button id="btn-close-g2048-settings" class="panel-close" title="关闭">✕</button>
           </div>
           <div id="game2048-settings-body" class="g2048-settings-body"></div>
+        </div>
+      </div>
+
+      <!-- 闯关模式关卡选择：经典 / 翻牌 / 连连看各 100 关 -->
+      <div id="modal-levels" class="overlay hidden">
+        <div class="panel wide levels-panel">
+          <div class="settings-head">
+            <div>
+              <h2 id="levels-title" class="title small">🗺 闯关模式</h2>
+              <p id="levels-sub" class="settings-sub">100 个固定关卡，难度递增；通关解锁下一关</p>
+            </div>
+            <button id="btn-close-levels" class="panel-close" title="关闭">✕</button>
+          </div>
+          <div id="levels-summary" class="levels-summary"></div>
+          <div id="levels-grid" class="levels-grid"></div>
         </div>
       </div>
 
