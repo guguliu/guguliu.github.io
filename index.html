@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-Cyq_L8BU.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cpx2xhLK.css">
+    <script type="module" crossorigin src="/assets/index-C9bOGr53.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CS22nyO7.css">
   </head>
   <body>
     <div id="app">
@@ -82,6 +82,66 @@
         </div>
       </div>
 
+      <!-- 俄罗斯方块玩法 -->
+      <div id="tetris-screen" aria-label="俄罗斯方块">
+        <header class="tetris-topbar">
+          <button id="btn-tetris-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
+          <div class="tetris-title"><span>🧱</span> 俄罗斯方块</div>
+          <div class="tetris-hud">
+            <div class="tetris-stat">
+              <span>分数</span>
+              <b id="tetris-score">0</b>
+            </div>
+            <div class="tetris-stat">
+              <span>牌面</span>
+              <b id="tetris-kinds">5</b>
+            </div>
+            <div class="tetris-next">
+              <span>下一个</span>
+              <div id="tetris-next-preview"></div>
+            </div>
+          </div>
+        </header>
+        <div id="tetris-board-wrap" class="tetris-board-wrap">
+          <div id="tetris-board" class="tetris-board"></div>
+        </div>
+        <div id="tetris-controls" class="tetris-controls">
+          <button type="button" class="tetris-key" id="tetris-btn-left" title="左移 (←)" aria-label="左移">←</button>
+          <button type="button" class="tetris-key" id="tetris-btn-up" title="直接落底 (↑)" aria-label="直接落底">↑</button>
+          <button type="button" class="tetris-key" id="tetris-btn-down" title="下落一格 (↓)" aria-label="下落一格">↓</button>
+          <button type="button" class="tetris-key" id="tetris-btn-right" title="右移 (→)" aria-label="右移">→</button>
+          <button type="button" class="tetris-key tetris-key-switch" id="tetris-btn-switch" title="切换形状方向 (空格)" aria-label="切换形状方向">
+            <span>⇄</span><small>切换</small>
+          </button>
+        </div>
+        <p id="tetris-key-hint" class="tetris-key-hint">← → 移动 · ↓ 下落一格 · ↑ 直接落底 · 空格切换形状方向 · Esc 暂停</p>
+      </div>
+
+      <!-- 2048 玩法 -->
+      <div id="game2048-screen" aria-label="2048">
+        <header class="g2048-topbar">
+          <button id="btn-g2048-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
+          <div class="g2048-title"><span>🔢</span> 2048</div>
+          <div class="g2048-hud">
+            <div class="g2048-stat">
+              <span>分数</span>
+              <b id="g2048-score">0</b>
+            </div>
+            <div class="g2048-stat">
+              <span>最高</span>
+              <b id="g2048-best">0</b>
+            </div>
+          </div>
+        </header>
+        <div id="g2048-board-wrap" class="g2048-board-wrap">
+          <div id="g2048-board" class="g2048-board">
+            <div id="g2048-cells" class="g2048-cells"></div>
+            <div id="g2048-tiles" class="g2048-tiles"></div>
+          </div>
+        </div>
+        <p id="g2048-hint" class="g2048-hint">方向键 / WASD 移动 · 手机在棋盘上滑动 · Esc 暂停</p>
+      </div>
+
       <div id="toast"></div>
 
       <!-- 主菜单：独立游戏选择主页 + 二级模式菜单 -->
@@ -96,7 +156,7 @@
           <span class="bg-tile t4">🌸</span>
           <span class="bg-tile t5">🀙</span>
           <span class="bg-tile t6">⭐</span>
-          <span class="bg-tile t7">六萬</span>
+          <span class="bg-tile t7">🍉</span>
           <span class="bg-tile t8">🐸</span>
           <span class="bg-tile t9">🍀</span>
           <span class="bg-tile t10">🐰</span>
@@ -129,14 +189,26 @@
                 <span class="hm-body"><b>翻牌玩法</b><em>默认盖牌 · 翻开两张相同消除</em></span>
                 <span class="hm-arrow">›</span>
               </button>
+              <button class="home-mode" data-mode="tetris">
+                <span class="hm-icon">🧱</span>
+                <span class="hm-body"><b>俄罗斯方块</b><em>牌块下落 · 横竖三张相同消除</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
+              <button class="home-mode wide" data-mode="game2048">
+                <span class="hm-icon">🔢</span>
+                <span class="hm-body"><b>2048</b><em>牌面合成 · 相同等级相撞翻倍</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
             </div>
 
             <footer class="home-foot">
               <button id="btn-sound" class="btn">🔊 音效：开</button>
+              <button id="btn-open-stats" class="btn">📊 数据统计</button>
               <button id="btn-install" class="btn hidden">📲 安装应用</button>
             </footer>
             <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
             <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
+            <p class="home-version"><span class="app-version">v0.8</span></p>
           </div>
 
           <!-- 二级：模式设置 / 难度选择 -->
@@ -219,35 +291,169 @@
         </div>
       </div>
 
-      <!-- 设置：牌面图案 + 牌背图案 -->
+      <!-- 设置：牌面 / 牌背 / 主题 / 声音 / 体验 -->
       <div id="modal-settings" class="overlay hidden">
         <div class="panel wide">
-          <h2 class="title small">⚙ 设置</h2>
-          <p class="subtitle">设置牌面图案与牌背图案，自定义内容会保存在本地浏览器</p>
-          <h3 class="section-title">牌面图案<span class="section-note">点击启用 / 禁用，下一局生效</span></h3>
-          <div id="pool-info" class="hint"></div>
-          <div id="chip-grid" class="chip-grid"></div>
-
-          <div class="add-form">
-            <input id="custom-label" maxlength="8" placeholder="输入文字或表情，如 🦄 或 福" />
-            <div id="custom-colors" class="swatches"></div>
-            <button id="btn-add-custom" class="btn primary">＋ 添加</button>
-            <button id="btn-upload" class="btn">🖼 上传图片</button>
-            <input id="file-upload" type="file" accept="image/*" hidden />
+          <div class="settings-head">
+            <div>
+              <h2 class="title small">⚙ 设置</h2>
+              <p class="settings-sub">个性化、声音与牌面设置保存在本地浏览器</p>
+            </div>
+            <button id="btn-close-settings-top" class="panel-close" title="关闭">✕</button>
           </div>
 
-          <h3 class="section-title">牌背图案<span class="section-note">点击切换，立即生效</span></h3>
-          <div class="back-row">
-            <div id="back-grid" class="back-grid"></div>
-            <button id="btn-upload-back" class="btn">🖼 上传牌背</button>
-            <input id="file-upload-back" type="file" accept="image/*" hidden />
+          <div id="settings-tabs" class="settings-tabs">
+            <button class="settings-tab on" data-tab="faces">🀄 牌面</button>
+            <button class="settings-tab" data-tab="theme">🎨 主题</button>
+            <button class="settings-tab" data-tab="sound">🎵 声音</button>
+            <button class="settings-tab" data-tab="more">✨ 体验</button>
           </div>
 
-          <div class="row">
-            <button id="btn-reset-patterns" class="btn">恢复默认</button>
+          <div class="settings-pane" data-pane="faces">
+            <h3 class="section-title">牌面图案<span class="section-note">点击启用 / 禁用，下一局生效</span></h3>
+            <div id="pool-info" class="hint"></div>
+            <div id="chip-grid" class="chip-grid"></div>
+
+            <div class="add-form">
+              <input id="custom-label" maxlength="8" placeholder="输入文字或表情，如 🦄 或 福" />
+              <div id="custom-colors" class="swatches"></div>
+              <button id="btn-add-custom" class="btn primary">＋ 添加</button>
+              <button id="btn-upload" class="btn">🖼 上传图片</button>
+              <input id="file-upload" type="file" accept="image/*" hidden />
+            </div>
+
+            <h3 class="section-title">牌背图案<span class="section-note">点击切换，立即生效</span></h3>
+            <div class="back-row">
+              <div id="back-grid" class="back-grid"></div>
+              <button id="btn-upload-back" class="btn">🖼 上传牌背</button>
+              <input id="file-upload-back" type="file" accept="image/*" hidden />
+            </div>
+
+            <div class="row">
+              <button id="btn-reset-patterns" class="btn">恢复默认图案</button>
+            </div>
+          </div>
+
+          <div class="settings-pane hidden" data-pane="theme">
+            <p class="hint">切换牌桌外观，同时改变游戏音效与主题内置 BGM。主题会立即生效。</p>
+            <div id="theme-grid" class="theme-grid"></div>
+            <p id="theme-note" class="hint"></p>
+          </div>
+
+          <div class="settings-pane hidden" data-pane="sound">
+            <div class="pref-row">
+              <div class="pref-label">
+                <b>音效</b>
+                <small>选牌、消除、金币等提示音</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="pref-sfx-enabled" /><span></span></label>
+            </div>
+            <div class="pref-row">
+              <div class="pref-label">
+                <b>音效音量</b>
+                <small id="sfx-volume-val">85%</small>
+              </div>
+              <input type="range" id="pref-sfx-volume" min="0" max="100" step="1" />
+            </div>
+            <div class="pref-row">
+              <div class="pref-label">
+                <b>背景音乐 BGM</b>
+                <small>主题内置音乐，或播放你上传的 MP3</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="pref-bgm-enabled" /><span></span></label>
+            </div>
+            <div class="pref-row">
+              <div class="pref-label">
+                <b>BGM 音量</b>
+                <small id="bgm-volume-val">50%</small>
+              </div>
+              <input type="range" id="pref-bgm-volume" min="0" max="100" step="1" />
+            </div>
+
+            <div id="bgm-now" class="bgm-now"></div>
+
+            <h3 class="section-title">我的 BGM 列表<span class="section-note">仅保存在本机浏览器 · 支持多选 MP3 · 列表循环；添加后优先于主题内置音乐</span></h3>
+            <div class="bgm-actions">
+              <button id="btn-upload-bgm" class="btn">🎵 上传 MP3（可多选）</button>
+              <input id="file-upload-bgm" type="file" accept=".mp3,audio/mpeg,audio/*" multiple hidden />
+            </div>
+            <div id="bgm-list" class="bgm-list"></div>
+          </div>
+
+          <div class="settings-pane hidden" data-pane="more">
+            <div class="pref-row">
+              <div class="pref-label">
+                <b>震动反馈</b>
+                <small id="vibrate-note">选牌、消除、失误、拾取时轻微震动（仅支持震动的移动设备生效）</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="pref-vibrate" /><span></span></label>
+            </div>
+            <div class="pref-row">
+              <div class="pref-label">
+                <b>版本</b>
+                <small>3D 对对碰</small>
+              </div>
+              <span class="pref-value app-version">v0.8</span>
+            </div>
+          </div>
+
+          <div class="row settings-foot">
             <button id="btn-close-settings" class="btn primary">完成</button>
           </div>
         </div>
+      </div>
+
+      <!-- 数据统计 -->
+      <div id="modal-stats" class="overlay hidden">
+        <div class="panel wide">
+          <div class="settings-head">
+            <div>
+              <h2 class="title small">📊 数据统计</h2>
+              <p class="settings-sub">记录本机各玩法的场次、成绩与累计数据</p>
+            </div>
+            <button id="btn-close-stats-top" class="panel-close" title="关闭">✕</button>
+          </div>
+          <div id="stats-summary" class="stats-summary"></div>
+          <div id="stats-groups" class="stats-groups"></div>
+          <div class="row settings-foot">
+            <button id="btn-reset-stats" class="btn">清空统计</button>
+            <button id="btn-close-stats" class="btn primary">关闭</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 俄罗斯方块设置弹窗 -->
+      <div id="modal-tetris-settings" class="overlay hidden">
+        <div class="panel wide tetris-modal-panel">
+          <div class="settings-head">
+            <div>
+              <h2 class="title small">⚙ 俄罗斯方块设置</h2>
+              <p class="settings-sub">牌面启用、随分数增加牌面与键盘键位；只影响俄罗斯方块玩法</p>
+            </div>
+            <button id="btn-close-tetris-settings" class="panel-close" title="关闭">✕</button>
+          </div>
+          <div id="tetris-settings-body" class="tetris-settings-body"></div>
+        </div>
+      </div>
+
+      <!-- 2048 设置弹窗 -->
+      <div id="modal-game2048-settings" class="overlay hidden">
+        <div class="panel wide g2048-modal-panel">
+          <div class="settings-head">
+            <div>
+              <h2 class="title small">⚙ 2048 设置</h2>
+              <p class="settings-sub">为每个等级设置对应的牌面图案；相同等级（数值）才会合并</p>
+            </div>
+            <button id="btn-close-g2048-settings" class="panel-close" title="关闭">✕</button>
+          </div>
+          <div id="game2048-settings-body" class="g2048-settings-body"></div>
+        </div>
+      </div>
+
+      <!-- PWA 新版本提示：不强制刷新，点击后才更新 -->
+      <div id="update-toast" class="hidden" role="status">
+        <button id="btn-update-reload" class="btn primary">🔄 发现新版本，点击更新</button>
+        <button id="btn-update-dismiss" class="update-dismiss" title="稍后再说">✕</button>
       </div>
     </div>
   </body>
