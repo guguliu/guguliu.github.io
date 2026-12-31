@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-C9bOGr53.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CS22nyO7.css">
+    <script type="module" crossorigin src="/assets/index-BlvIYdmB.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BJVt8otm.css">
   </head>
   <body>
     <div id="app">
@@ -123,6 +123,7 @@
           <button id="btn-g2048-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
           <div class="g2048-title"><span>🔢</span> 2048</div>
           <div class="g2048-hud">
+            <button id="g2048-undo" class="g2048-undo hidden" type="button" title="撤销上一步 (Z)">↩ 撤销 <b>3</b></button>
             <div class="g2048-stat">
               <span>分数</span>
               <b id="g2048-score">0</b>
@@ -139,7 +140,27 @@
             <div id="g2048-tiles" class="g2048-tiles"></div>
           </div>
         </div>
-        <p id="g2048-hint" class="g2048-hint">方向键 / WASD 移动 · 手机在棋盘上滑动 · Esc 暂停</p>
+        <p id="g2048-hint" class="g2048-hint">方向键 / WASD 移动 · Z 撤销 · 手机在棋盘上滑动 · Esc 暂停</p>
+      </div>
+
+      <!-- 叠叠高（物理搭房子） -->
+      <div id="stack-screen" aria-label="叠叠高">
+        <header class="stack-topbar">
+          <button id="btn-stack-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
+          <div class="stack-title"><span>🏠</span> 叠叠高</div>
+          <div class="stack-hud">
+            <div class="stack-stat">
+              <span>层数</span>
+              <b id="stack-score">0</b>
+            </div>
+            <div class="stack-stat">
+              <span>最高</span>
+              <b id="stack-best">0</b>
+            </div>
+          </div>
+        </header>
+        <div class="stack-spacer"></div>
+        <p id="stack-hint" class="stack-hint">点击屏幕 / 空格 让牌落下</p>
       </div>
 
       <div id="toast"></div>
@@ -194,9 +215,14 @@
                 <span class="hm-body"><b>俄罗斯方块</b><em>牌块下落 · 横竖三张相同消除</em></span>
                 <span class="hm-arrow">›</span>
               </button>
-              <button class="home-mode wide" data-mode="game2048">
+              <button class="home-mode" data-mode="game2048">
                 <span class="hm-icon">🔢</span>
                 <span class="hm-body"><b>2048</b><em>牌面合成 · 相同等级相撞翻倍</em></span>
+                <span class="hm-arrow">›</span>
+              </button>
+              <button class="home-mode" data-mode="stack">
+                <span class="hm-icon">🏠</span>
+                <span class="hm-body"><b>叠叠高</b><em>牌左右移动 · 点击落下搭房子</em></span>
                 <span class="hm-arrow">›</span>
               </button>
             </div>
@@ -208,7 +234,7 @@
             </footer>
             <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
             <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
-            <p class="home-version"><span class="app-version">v0.8</span></p>
+            <p class="home-version"><span class="app-version">v1.0</span></p>
           </div>
 
           <!-- 二级：模式设置 / 难度选择 -->
@@ -248,6 +274,7 @@
           <p id="result-sub" class="subtitle"></p>
           <div id="result-stats" class="stats"></div>
           <div class="col">
+            <button id="btn-g2048-undo" class="btn primary hidden">↩ 撤销上一步</button>
             <button id="btn-revive" class="btn primary">💀 复活</button>
             <button id="btn-again" class="btn primary">🔁 再来一局</button>
             <button id="btn-menu" class="btn">返回主菜单</button>
@@ -393,7 +420,7 @@
                 <b>版本</b>
                 <small>3D 对对碰</small>
               </div>
-              <span class="pref-value app-version">v0.8</span>
+              <span class="pref-value app-version">v1.0</span>
             </div>
           </div>
 
@@ -442,7 +469,7 @@
           <div class="settings-head">
             <div>
               <h2 class="title small">⚙ 2048 设置</h2>
-              <p class="settings-sub">为每个等级设置对应的牌面图案；相同等级（数值）才会合并</p>
+              <p class="settings-sub">每局撤销次数与各等级牌面图案；只影响 2048 玩法与统计</p>
             </div>
             <button id="btn-close-g2048-settings" class="panel-close" title="关闭">✕</button>
           </div>
