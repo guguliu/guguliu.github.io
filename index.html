@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-BA63uMf2.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-ObWH6nam.css">
+    <script type="module" crossorigin src="/assets/index-BsHRDVbb.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-l1Gni5On.css">
   </head>
   <body>
     <div id="app">
@@ -195,7 +195,10 @@
         </div>
 
         <div class="home-panel">
-          <button id="btn-open-settings" class="btn home-settings">⚙ 设置</button>
+          <div class="home-top-right">
+            <button id="btn-open-ufo" class="btn home-ufo hidden" type="button">🛸 飞碟皮肤</button>
+            <button id="btn-open-settings" class="btn home-settings" type="button">⚙ 设置</button>
+          </div>
 
           <!-- 一级：简洁主页 -->
           <div id="home-screen" class="home-screen">
@@ -239,7 +242,7 @@
             </footer>
             <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
             <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
-            <p class="home-version"><span class="app-version">v1.4</span></p>
+            <p class="home-version"><span class="app-version">v2.0</span></p>
           </div>
 
           <!-- 二级：模式设置 / 难度选择 -->
@@ -439,7 +442,7 @@
                 <b>版本</b>
                 <small>3D 对对碰</small>
               </div>
-              <span class="pref-value app-version">v1.4</span>
+              <span class="pref-value app-version">v2.0</span>
             </div>
           </div>
 
@@ -508,6 +511,20 @@
           </div>
           <div id="levels-summary" class="levels-summary"></div>
           <div id="levels-grid" class="levels-grid"></div>
+        </div>
+      </div>
+
+      <!-- 飞碟皮肤选择：三消发牌动画用的 UFO 模型 -->
+      <div id="modal-ufo" class="overlay hidden">
+        <div class="panel wide ufo-panel">
+          <div class="settings-head">
+            <div>
+              <h2 class="title small">🛸 飞碟皮肤</h2>
+              <p class="settings-sub">三消开局、补牌、复活与洗牌时的发牌飞碟，选择后立即生效并保存在本机</p>
+            </div>
+            <button id="btn-close-ufo" class="panel-close" title="关闭">✕</button>
+          </div>
+          <div id="ufo-grid" class="ufo-grid"></div>
         </div>
       </div>
 
