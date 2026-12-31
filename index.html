@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-BlvIYdmB.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BJVt8otm.css">
+    <script type="module" crossorigin src="/assets/index-BA4pRqmQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-MDaW9Oqh.css">
   </head>
   <body>
     <div id="app">
@@ -50,6 +50,11 @@
             <span id="banner-text"></span>
             <button id="btn-cancel-tool" class="btn small">取消</button>
           </div>
+        </div>
+
+        <!-- 3D 连连看底部只留提示按钮 -->
+        <div id="lian-bar" class="lian-bar">
+          <button id="btn-lian-hint" class="btn small" type="button">💡 提示</button>
         </div>
 
         <div id="slotbar">
@@ -189,7 +194,10 @@
           <!-- 一级：简洁主页 -->
           <div id="home-screen" class="home-screen">
             <header class="home-hero">
-              <div class="hero-tile">🀄</div>
+              <div class="hero-tiles">
+                <span class="hero-tile hero-tile-back">🎴</span>
+                <span class="hero-tile">🀄</span>
+              </div>
               <h1 class="title">3D 对对碰</h1>
               <p class="home-sub">选择玩法，开始一局</p>
             </header>
@@ -210,31 +218,22 @@
                 <span class="hm-body"><b>翻牌玩法</b><em>默认盖牌 · 翻开两张相同消除</em></span>
                 <span class="hm-arrow">›</span>
               </button>
-              <button class="home-mode" data-mode="tetris">
-                <span class="hm-icon">🧱</span>
-                <span class="hm-body"><b>俄罗斯方块</b><em>牌块下落 · 横竖三张相同消除</em></span>
-                <span class="hm-arrow">›</span>
-              </button>
-              <button class="home-mode" data-mode="game2048">
-                <span class="hm-icon">🔢</span>
-                <span class="hm-body"><b>2048</b><em>牌面合成 · 相同等级相撞翻倍</em></span>
-                <span class="hm-arrow">›</span>
-              </button>
-              <button class="home-mode" data-mode="stack">
-                <span class="hm-icon">🏠</span>
-                <span class="hm-body"><b>叠叠高</b><em>牌左右移动 · 点击落下搭房子</em></span>
+              <button class="home-mode" data-mode="more">
+                <span class="hm-icon">🧩</span>
+                <span class="hm-body"><b>更多玩法</b><em>俄罗斯方块 · 2048 · 叠叠高 · 3D 连连看</em></span>
                 <span class="hm-arrow">›</span>
               </button>
             </div>
 
             <footer class="home-foot">
               <button id="btn-sound" class="btn">🔊 音效：开</button>
+              <button id="btn-vibrate" class="btn hidden">📳 震动：开</button>
               <button id="btn-open-stats" class="btn">📊 数据统计</button>
               <button id="btn-install" class="btn hidden">📲 安装应用</button>
             </footer>
             <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
             <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
-            <p class="home-version"><span class="app-version">v1.0</span></p>
+            <p class="home-version"><span class="app-version">v1.2</span></p>
           </div>
 
           <!-- 二级：模式设置 / 难度选择 -->
@@ -249,6 +248,19 @@
             </header>
             <div id="setup-extra" class="setup-extra hidden"></div>
             <div id="setup-options" class="setup-options"></div>
+          </div>
+
+          <!-- 更多玩法菜单：俄罗斯方块 / 2048 / 叠叠高 / 3D 连连看 -->
+          <div id="more-screen" class="more-screen hidden">
+            <button id="btn-more-back" class="btn setup-back">← 返回主页</button>
+            <header class="setup-head">
+              <span class="setup-emoji">🧩</span>
+              <div class="setup-head-text">
+                <h2 class="setup-title">更多玩法</h2>
+                <p class="setup-desc">俄罗斯方块、2048、叠叠高、3D 连连看，点进去看规则和记录</p>
+              </div>
+            </header>
+            <div id="more-grid" class="more-grid"></div>
           </div>
         </div>
       </div>
@@ -420,7 +432,7 @@
                 <b>版本</b>
                 <small>3D 对对碰</small>
               </div>
-              <span class="pref-value app-version">v1.0</span>
+              <span class="pref-value app-version">v1.2</span>
             </div>
           </div>
 
@@ -475,6 +487,13 @@
           </div>
           <div id="game2048-settings-body" class="g2048-settings-body"></div>
         </div>
+      </div>
+
+      <!-- 手机横屏提示：竖屏锁定（支持 orientation.lock 的浏览器直接锁，其余用遮罩兜底） -->
+      <div id="rotate-hint" class="hidden" role="alert">
+        <span class="rotate-icon">📱</span>
+        <b>请竖屏游玩</b>
+        <p>把手机转回竖屏后继续</p>
       </div>
 
       <!-- PWA 新版本提示：不强制刷新，点击后才更新 -->
