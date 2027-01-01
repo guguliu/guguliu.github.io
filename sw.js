@@ -4,8 +4,8 @@
 // 策略是「缓存优先」：所有构建产物在安装时一次性缓存好，之后一律从缓存取；
 // 部署新版本时产物文件名或内容变了 → 版本号变 → 新 SW 安装后删掉旧缓存重新缓存。
 
-const CACHE = 'ddp-' + "e9cd40421c";
-const ASSETS = ["./","./assets/index-BqVU3ZLK.css","./assets/index-DjdQp3Kc.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
+const CACHE = 'ddp-' + "c1db6a9b83";
+const ASSETS = ["./","./assets/index--lRJ8HEX.css","./assets/index-D3c36XAH.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
 
 // 只按 URL 匹配缓存。必须忽略 Vary：服务器常给资源带 Vary: Origin，而页面里的模块脚本
 // （crossorigin）和安装时 addAll 发出的请求 Origin 头不同，按 Vary 匹配会判为未命中，

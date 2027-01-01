@@ -17,8 +17,8 @@
     <meta name="apple-mobile-web-app-title" content="3D 对对碰" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <script type="module" crossorigin src="/assets/index-DjdQp3Kc.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BqVU3ZLK.css">
+    <script type="module" crossorigin src="/assets/index-D3c36XAH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index--lRJ8HEX.css">
   </head>
   <body>
     <div id="app">
@@ -190,6 +190,70 @@
         <p id="stack-hint" class="stack-hint">点击屏幕 / 空格 让牌落下</p>
       </div>
 
+      <!-- 交换式三消（消消乐）：DOM 棋盘，不走 3D 场景 -->
+      <div id="match3-screen" aria-label="交换三消">
+        <header class="m3-topbar">
+          <button id="btn-m3-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
+          <div class="m3-title"><span>💥</span> <span id="m3-title-text">交换三消</span></div>
+          <div class="m3-hud">
+            <div class="m3-stat m3-stat-score">
+              <span>分数</span>
+              <b id="m3-score">0</b>
+            </div>
+            <div class="m3-stat">
+              <span>目标</span>
+              <b id="m3-target">0</b>
+            </div>
+            <div class="m3-stat">
+              <span>步数</span>
+              <b id="m3-moves">0</b>
+            </div>
+            <div class="m3-stat m3-stat-coins">
+              <span>金币</span>
+              <b id="m3-coins">0</b>
+            </div>
+          </div>
+        </header>
+        <div class="m3-progress" title="目标进度"><div id="m3-progress-fill" class="m3-progress-fill"></div></div>
+        <div id="m3-board-wrap" class="m3-board-wrap">
+          <div id="m3-board" class="m3-board">
+            <div id="m3-cells" class="m3-cells"></div>
+            <div id="m3-tiles" class="m3-tiles"></div>
+          </div>
+        </div>
+        <div class="m3-bar">
+          <button id="btn-m3-hint" class="btn small" type="button" title="高亮一组可交换的牌 (H)">💡 提示 <span class="level-cost"><i class="coin"></i>15</span></button>
+          <button id="btn-m3-undo" class="btn small" type="button" title="撤销上一步 (Z)">↩ 撤销 <span class="level-cost"><i class="coin"></i>10</span></button>
+        </div>
+        <p class="m3-hint">拖动或点选相邻两张牌交换，凑 3 张相同即消除 · 4 张合成 💣 炸弹 · 5 张合成 ✨ 彩虹 · 道具双击直接引爆，相邻道具互换同时引爆 · 消除得金币</p>
+      </div>
+
+      <!-- 颜色分类（倒水）：SVG 水瓶，不走 3D 场景 -->
+      <div id="sort-screen" aria-label="颜色分类">
+        <header class="sort-topbar">
+          <button id="btn-sort-pause" class="icon-btn" title="暂停 (Esc)">⏸</button>
+          <div class="sort-title"><span>🧪</span> <span id="sort-title-text">颜色分类</span></div>
+          <div class="sort-hud">
+            <div class="sort-stat">
+              <span>完成</span>
+              <b id="sort-done">0/0</b>
+            </div>
+            <div class="sort-stat">
+              <span>步数</span>
+              <b id="sort-moves">0</b>
+            </div>
+          </div>
+        </header>
+        <div id="sort-board-wrap" class="sort-board-wrap">
+          <div id="sort-board" class="sort-board"></div>
+        </div>
+        <div class="sort-bar">
+          <button id="btn-sort-undo" class="btn small" type="button" title="撤销上一步，不限次 (Z)">↩ 撤销</button>
+          <button id="btn-sort-hint" class="btn small" type="button" title="提示下一步倒法 (H)">💡 提示</button>
+        </div>
+        <p class="sort-hint">先点一瓶再点另一瓶，把顶部同色的水倒过去（目标瓶为空或顶色相同），直到每瓶纯色 · 倒进死胡同会提醒撤销 · 撤销 / 提示不限次</p>
+      </div>
+
       <div id="toast"></div>
 
       <!-- 主菜单：独立游戏选择主页 + 二级模式菜单 -->
@@ -304,14 +368,14 @@
                 <span class="hm-body"><b>经典模式</b><em>分层牌阵 · 候选区两张相同消除</em></span>
                 <span class="hm-arrow">›</span>
               </button>
-              <button class="home-mode" data-mode="memory">
-                <span class="hm-icon">🎴</span>
-                <span class="hm-body"><b>翻牌玩法</b><em>默认盖牌 · 翻开两张相同消除</em></span>
+              <button class="home-mode" data-mode="match3">
+                <span class="hm-icon">💥</span>
+                <span class="hm-body"><b>交换三消</b><em>消消乐 · 交换相邻牌凑三张 · 100 关</em></span>
                 <span class="hm-arrow">›</span>
               </button>
               <button class="home-mode" data-mode="more">
                 <span class="hm-icon">🧩</span>
-                <span class="hm-body"><b>更多玩法</b><em>俄罗斯方块 · 2048 · 叠叠高 · 3D 连连看</em></span>
+                <span class="hm-body"><b>更多玩法</b><em>翻牌 · 俄罗斯方块 · 2048 · 叠叠高 · 连连看 · 颜色分类</em></span>
                 <span class="hm-arrow">›</span>
               </button>
             </div>
@@ -324,7 +388,7 @@
             </footer>
             <!-- iOS Safari 没有安装提示，只能指引；其它浏览器在能安装时显示上面的按钮 -->
             <p id="install-hint" class="hint hidden">安装到主屏幕可离线玩：点底部「分享」→「添加到主屏幕」</p>
-            <p class="home-version"><span class="app-version">v2.8</span></p>
+            <p class="home-version"><span class="app-version">v2.9</span></p>
           </div>
 
           <!-- 二级：模式设置 / 难度选择 -->
@@ -341,14 +405,14 @@
             <div id="setup-options" class="setup-options"></div>
           </div>
 
-          <!-- 更多玩法菜单：俄罗斯方块 / 2048 / 叠叠高 / 3D 连连看 -->
+          <!-- 更多玩法菜单：翻牌 / 俄罗斯方块 / 2048 / 叠叠高 / 3D 连连看 / 颜色分类 -->
           <div id="more-screen" class="more-screen hidden">
             <button id="btn-more-back" class="btn setup-back">← 返回主页</button>
             <header class="setup-head">
               <span class="setup-emoji">🧩</span>
               <div class="setup-head-text">
                 <h2 class="setup-title">更多玩法</h2>
-                <p class="setup-desc">俄罗斯方块、2048、叠叠高、3D 连连看，点进去看规则和记录</p>
+                <p class="setup-desc">翻牌玩法、俄罗斯方块、2048、叠叠高、3D 连连看、颜色分类，点进去看规则和记录</p>
               </div>
             </header>
             <div id="more-grid" class="more-grid"></div>
@@ -378,6 +442,7 @@
           <div id="result-stats" class="stats"></div>
           <div class="col">
             <button id="btn-g2048-undo" class="btn primary hidden">↩ 撤销上一步</button>
+            <button id="btn-sort-undo-result" class="btn primary hidden">↩ 撤销上一步</button>
             <button id="btn-revive" class="btn primary">💀 复活</button>
             <button id="btn-next-level" class="btn primary hidden">▶ 下一关</button>
             <button id="btn-again" class="btn primary">🔁 再来一局</button>
@@ -535,7 +600,7 @@
                 <b>版本</b>
                 <small>3D 对对碰</small>
               </div>
-              <span class="pref-value app-version">v2.8</span>
+              <span class="pref-value app-version">v2.9</span>
             </div>
           </div>
 
